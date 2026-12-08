@@ -4,10 +4,10 @@ import shutil
 from typing import Optional
 from PostRipM4B import Config, AudioBookConverter, Verbosity
 
-def convert_audiobook(input_dir: str, title: Optional[str] = None, author: Optional[str] = None, bitrate: str = "64k"):
-    """Core logic to convert audiobook, with auto-detection of metadata."""
+def convert_audiobook(input_dir: str, title: str, author: str, bitrate: str = "64k"):
+    """Core logic to convert audiobook."""
     
-    # Setup config
+    # Setup minimal config
     config = Config(
         input_dir=input_dir,
         output_dir=os.path.join(input_dir, "output"),
@@ -17,12 +17,10 @@ def convert_audiobook(input_dir: str, title: Optional[str] = None, author: Optio
         verbosity=Verbosity.NORMAL
     )
     
-    # Ensure output directory exists
+    # Ensure directories exist
     os.makedirs(config.output_dir, exist_ok=True)
     
     # Run conversion
-    # The AudioBookConverter class handles auto-detection of metadata/chapters
-    # if config.title or config.author are not provided.
     converter = AudioBookConverter(config)
     converter.run()
     
